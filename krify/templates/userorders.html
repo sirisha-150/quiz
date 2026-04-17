@@ -1,0 +1,19 @@
+ <h2>Your Purchased Products</h2>
+<table border="1">
+  <tr>
+    <th>Product</th>
+    <th>Quality</th>
+    <th>Quantity Bought</th>
+    <th>Purchase Date</th>
+  </tr>
+  {% for order in orders %}
+  <tr>
+    <td>{{ order.product.product }}</td>
+    <td>{{ order.product.quality }}</td>
+    <td>{{ order.quantity_bought }}</td>
+    <td>{{ order.purchase_date }}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="4">You have not bought any products yet.</td></tr>
+  {% endfor %}
+</table>

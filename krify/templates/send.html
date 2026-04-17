@@ -1,0 +1,17 @@
+ <html>
+    <head>
+        <titel><h2>Send Email</h2></titel>
+    </head>
+    <body>
+        <form method="post">
+            {% csrf_token %}
+            <h3>Subject:
+            <input type="text" name="subject" id="subject"/></h3><br>
+            <h3>Message:
+            <input type="text" name="message" id="message"/></h3><br>
+            <h3>Recipient Email:
+            <input type="email" name="email" id="email"/></h3><br>
+            <button type="Submit">Submit</button>
+        </form>
+    </body>
+ </html>

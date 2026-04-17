@@ -1,0 +1,63 @@
+<html>
+<head><title>Verify OTP</title></head>
+<body>
+<h2>Enter OTP</h2>
+<p>We sent an OTP to {{email}}. Enter it below:</p>
+<form method="POST">
+    {% csrf_token %}
+    <div style="display: flex; gap: 5px;">
+        <input type="text" name="otp1" maxlength="1" size="1" class="otp-input">
+        <input type="text" name="otp2" maxlength="1" size="1" class="otp-input">
+        <input type="text" name="otp3" maxlength="1" size="1" class="otp-input">
+        <input type="text" name="otp4" maxlength="1" size="1" class="otp-input">
+        <input type="text" name="otp5" maxlength="1" size="1" class="otp-input">
+        <input type="text" name="otp6" maxlength="1" size="1" class="otp-input">
+    </div>
+    <br>
+    <button type="submit">Verify OTP</button>
+</form>
+
+<form method="get" action="{% url 'resend_otp' %}">
+  <button type="submit">Resend OTP</button>
+</form>
+
+<script>
+    const inputs = document.querySelectorAll(".otp-input");
+
+    inputs.forEach((input, index) => {
+        input.addEventListener("input", (e) => {
+            if (input.value.length === 1 && index < inputs.length - 1) {
+                inputs[index + 1].focus(); // move next
+            }
+        });
+
+        input.addEventListener("keydown", (e) => {
+            if (e.key === "Backspace" && !input.value && index > 0) {
+                inputs[index - 1].focus(); // move back
+            }
+            if (e.key === "ArrowLeft" && index > 0) {
+                inputs[index - 1].focus(); // left arrow
+            }
+            if (e.key === "ArrowRight" && index < inputs.length - 1) {
+                inputs[index + 1].focus(); // right arrow
+            }
+        });
+
+        input.addEventListener("paste", (e) => {
+            e.preventDefault();
+            const pasteData = (e.clipboardData || window.clipboardData).getData("text");
+            const digits = pasteData.split("");
+            digits.forEach((digit, i) => {
+                if (i < inputs.length) {
+                    inputs[i].value = digit;
+                }
+            });
+            if (digits.length > 0) {
+                inputs[Math.min(digits.length - 1, inputs.length - 1)].focus();
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

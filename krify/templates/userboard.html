@@ -1,0 +1,99 @@
+ <html>
+
+<head>
+    <meta charset="UTF-8" />
+    <title>User Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+
+<body>
+    <h1>User dashboard {{ user }}</h1>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <td>s.no</td>
+            <td>Product Name</td>
+            <td>Product Quality</td>
+            <td>Product Quantity</td>
+            <td>Action</td>
+        </tr>
+        {% for x in data %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{x.product}}</td>
+            <td>{{x.quality}}</td>
+            <td>{{x.quantity}}</td>
+            <td>
+                <button type="button" class="btn btn-primary buy-btn" data-bs-toggle="modal"
+                    data-bs-target="#purchaseModal" data-id="{{ x.id }}" data-name="{{ x.product }}"
+                    data-quality="{{ x.quality }}" data-quantity="{{ x.quantity }}">
+                    Buy
+                </button>
+
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- Bootstrap Modal -->
+    <div class="modal fade" id="purchaseModal" tabindex="-1" aria-labelledby="purchaseModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <form method="POST" action="{% url 'purchase_product' %}">
+                {% csrf_token %}
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="purchaseModalLabel">Purchase Product</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">Close</button>
+                    </div>
+                    <div class="modal-body">
+                        <p><strong>Product Name:</strong> <span id="modalProductName"></span></p>
+                        <p><strong>Quality:</strong> <span id="modalProductQuality"></span></p>
+                        <p><strong>Available Quantity:</strong> <span id="modalAvailableQuantity"></span></p>
+
+                        <input type="hidden" name="product_id" id="modalProductId" />
+
+                        <div class="mb-3">
+                            <label for="buyQuantity" class="form-label">Quantity to Purchase</label>
+                            <input type="number" class="form-control" id="buyQuantity" name="buy_quantity" value="1"
+                                min="1" max="" required />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Purchase</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS to populate modal -->
+    <script>
+        const purchaseModal = document.getElementById('purchaseModal');
+        purchaseModal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+
+            const id = button.getAttribute('data-id');
+            const name = button.getAttribute('data-name');
+            const quality = button.getAttribute('data-quality');
+            const quantity = button.getAttribute('data-quantity');
+
+            purchaseModal.querySelector('#modalProductId').value = id;
+            purchaseModal.querySelector('#modalProductName').textContent = name;
+            purchaseModal.querySelector('#modalProductQuality').textContent = quality;
+            purchaseModal.querySelector('#modalAvailableQuantity').textContent = quantity;
+
+            const buyQuantityInput = purchaseModal.querySelector('#buyQuantity');
+            buyQuantityInput.max = quantity;
+            buyQuantityInput.value = 1;
+        });
+    </script>
+
+    <a href="{% url 'user_orders' %}">view cart</a>
+
+</body>
+
+</html>

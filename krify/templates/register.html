@@ -1,0 +1,21 @@
+<html>
+<head>
+    <title>User Registration</title>
+</head>
+<body>
+    <h2>Registration Form</h2>
+    <form method="post">
+        {% csrf_token %}
+        First Name: <input type="text" name="firstname" required><br><br>
+        Last Name: <input type="text" name="lastname" required><br><br>
+        Email: <input type="email" name="email" required><br><br>
+        Password: <input type="password" name="password" required><br><br>
+        Confirm Password: <input type="password" name="confirmpassword" required><br><br>
+        Select Panel:<select name="panel" required>
+  <option value="user">User</option>
+  <option value="admin">Admin</option>
+      </select><br><br>
+        <button type="submit">Register</button>
+    </form>
+</body>
+</html>

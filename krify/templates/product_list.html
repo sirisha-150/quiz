@@ -1,0 +1,12 @@
+<h2>All Products</h2>
+<ul>
+    {% for p in products %}
+        <li>
+            {{ p.product }} - {{ p.quality }} - {{ p.quantity }}
+            <a href="{% url 'edit_product' p.id %}">Edit</a> |
+            <a href="{% url 'delete_product' p.id %}" onclick="return confirm('Delete this product?');">Delete</a>
+        </li>
+    {% empty %}
+        <li>No products found.</li>
+    {% endfor %}
+</ul>

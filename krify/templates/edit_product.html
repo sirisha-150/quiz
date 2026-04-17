@@ -1,0 +1,7 @@
+<form method="POST">
+    {% csrf_token %}
+    Product Name: <input type="text" name="product" value="{{ product.product }}"><br><br>
+    Quality: <input type="text" name="quality" value="{{ product.quality }}"><br><br>
+    Quantity: <input type="number" name="quantity" value="{{ product.quantity }}"><br><br>
+    <button type="submit">Update</button>
+</form>

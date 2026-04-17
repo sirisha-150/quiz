@@ -1,0 +1,23 @@
+ <h2>Your Product Orders</h2>
+<table border="1">
+    <tr>
+        <th>Product</th>
+        <th>Buyer</th>
+        <th>email</th>
+        <th>Quantity</th>
+        <th>Date</th>
+    </tr>
+    {% for order in orders %}
+    <tr>
+        <td>{{ order.product.product }}</td>
+        <td>{{ order.user.firstname }} {{ order.user.lastname }}</td>
+        <td>{{ order.user.email }}</td>
+        <td>{{ order.quantity_bought }}</td>
+        <td>{{ order.purchase_date }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No orders yet.</td>
+    </tr>
+    {% endfor %}
+</table>
